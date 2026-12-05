@@ -45,33 +45,38 @@ sections.forEach((section) => sectionObserver.observe(section));
 
 
 /* ---------- Animate skill bars and rings when they scroll into view ---------- */
+/* ---------- Animate skill bars and rings ---------- */
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const skillItems = document.querySelectorAll(".bar, .ring");
 
 function fillSkill(el) {
   const percent = Number(el.dataset.percent) || 0;
+
   if (el.classList.contains("bar")) {
     el.querySelector(".fill").style.width = percent + "%";
-  } else if (el.classList.contains("ring")) {
+  }
+
+  if (el.classList.contains("ring")) {
     el.querySelector(".ring-outer").style.setProperty("--p", percent);
   }
 }
 
-const skillItems = document.querySelectorAll(".bar, .ring");
+const skillsSection = document.getElementById("skills");
 
-if (reduceMotion || !("IntersectionObserver" in window)) {
+if (reduceMotion) {
   skillItems.forEach(fillSkill);
 } else {
-  const skillObserver = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        fillSkill(entry.target);
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.35 }
-  );
-  skillItems.forEach((item) => skillObserver.observe(item));
+  const skillsObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        skillItems.forEach(fillSkill);
+        skillsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.1 });
+
+  skillsObserver.observe(skillsSection);
 }
 
 

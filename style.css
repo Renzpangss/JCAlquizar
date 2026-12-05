@@ -172,7 +172,6 @@ ul, ol { list-style: none; }
   z-index: 1002;
   width: 44px;
   height: 44px;
-  display: grid;
   place-items: center;
   background: none;
   border: none;
@@ -457,7 +456,11 @@ ul, ol { list-style: none; }
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: conic-gradient(var(--cyan), var(--lime) calc(var(--p) * 1%), rgba(255, 255, 255, 0.1) 0);
+  background: conic-gradient(
+    var(--cyan) 0%,
+    var(--lime) calc(var(--p) * 1%),
+    rgba(255, 255, 255, 0.1) calc(var(--p) * 1%)
+  );
   transition: --p 1.6s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 .ring-inner {
@@ -732,7 +735,9 @@ textarea:-webkit-autofill {
 }
 
 @media (max-width: 860px) {
-  .menu-btn { display: block; }
+  .menu-btn {
+    display: grid;
+  }
 
   nav {
     position: absolute;
