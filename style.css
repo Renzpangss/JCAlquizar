@@ -540,6 +540,15 @@ ul, ol { list-style: none; }
 }
 .edu-card:hover { transform: translateY(-6px); border-color: var(--cyan); }
 
+.edu-card img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 15px;
+}
+
 .edu-logo {
   width: 100px;
   height: 100px;
